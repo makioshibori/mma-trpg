@@ -1,0 +1,20 @@
+"$schema" = "https://starship.rs/config-schema.json"
+format = "$time$all"
+right_format = ""
+continuation_prompt = "[∙](bright-black) "
+scan_timeout = 30
+command_timeout = 500
+add_newline = true
+follow_symlinks = true
+
+[palettes]
+
+[profiles]
+
+[time]
+format = "[$time]($style) "
+style = "bold yellow"
+use_12hr = false
+disabled = false
+utc_time_offset = "local"
+time_range = "-"

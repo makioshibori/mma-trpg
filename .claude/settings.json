@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "defaultMode": "plan",
+    "deny": [
+      "Bash(env)",
+      "Bash(env *)",
+      "Bash(printenv)",
+      "Bash(printenv *)",
+      "Read(/proc/self/environ)",
+      "Read(/proc/*/environ*)",
+      "Bash(*/proc/*/environ*)",
+      "Bash(export -p*)",
+      "Bash(set)",
+      "Bash(set *)",
+      "Bash(declare -p*)",
+      "Bash(typeset -p*)",
+      "Bash(compgen -e*)",
+      "Bash(compgen -v*)",
+      "Read(*/.config/gh/*)",
+      "Bash(*/.config/gh/*)",
+      "Bash(gh auth token*)",
+      "Bash(*awk*ENVIRON*)",
+      "Bash(eval *)",
+      "Bash(*python* -c*)",
+      "Bash(*python* -m *)",
+      "Bash(*node -e*)",
+      "Bash(*node --eval*)",
+      "Bash(*node -p*)",
+      "Bash(*node --print*)",
+      "Bash(deno eval*)",
+      "Bash(*perl*-e*)",
+      "Bash(*perl*-E*)",
+      "Bash(*ruby -e*)",
+      "Bash(*bash -c*)",
+      "Bash(*bash*-c *)",
+      "Bash(*zsh -c*)",
+      "Bash(*zsh*-c *)",
+      "Bash(*dash*-c*)",
+      "Bash(*fish*-c*)",
+      "Bash(*sh -c*)",
+      "Bash(rm -rf *)",
+      "Bash(mkfs*)",
+      "Bash(dd *of=/*)",
+      "Bash(chmod -R 777*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -f*)",
+      "Bash(git commit --no-verify)",
+      "Bash(*DROP TABLE*)",
+      "Bash(*drop table*)",
+      "Bash(*DROP DATABASE*)",
+      "Bash(*drop database*)",
+      "Bash(*TRUNCATE TABLE*)",
+      "Bash(*truncate table*)",
+      "Bash(curl *$*)",
+      "Bash(curl *`*)",
+      "Bash(curl *-d *)",
+      "Bash(curl *--data*)",
+      "Bash(curl * @*)",
+      "Bash(wget *$*)",
+      "Bash(wget *`*)",
+      "Bash(wget *--post-data*)",
+      "Bash(wget *--body-data*)"
+    ],
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(git status *)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(head *)",
+      "Bash(rg *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pnpm exec tsx .claude/hooks/pre-linter-guard.ts"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pnpm exec tsx .claude/hooks/post-tool-lint.ts"
+          }
+        ]
+      }
+    ]
+  },
+  "plansDirectory": ".claude/plans",
+  "showTurnDuration": true,
+  "language": "japanese"
+}

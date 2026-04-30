@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "ms-vscode-remote.remote-containers",
+    // This extension is enabled in the Local Extension Host because it prefers to run there.
+    "tomoki1207.pdf"
+  ]
+}

@@ -1,0 +1,58 @@
+name: CI
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+permissions:
+  contents: read
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Install shellcheck and bats
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck bats
+      - name: Install shfmt
+        run: |
+          curl -fsSL "https://github.com/mvdan/sh/releases/download/v3.11.0/shfmt_v3.11.0_linux_amd64" \
+            -o /tmp/shfmt
+          echo "1904ec6bac715c1d05cd7f6612eec8f67a625c3749cb327e5bfb4127d09035ff  /tmp/shfmt" \
+            | sha256sum -c -
+          install -m 755 /tmp/shfmt /usr/local/bin/shfmt
+          rm /tmp/shfmt
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Audit dependencies
+        run: pnpm audit --audit-level=high
+      - name: shfmt
+        run: shfmt -d .
+      - name: shellcheck
+        run: |
+          find . -type f \( -name '*.sh' -o -name '*.bash' \) \
+            | grep -v node_modules \
+            | xargs -r shellcheck
+      - name: markdownlint
+        run: pnpm exec markdownlint-cli2 '**/*.md' '#node_modules' '#.claude/plans'
+      - name: taplo
+        run: pnpm exec taplo fmt --check .
+      - name: prettier
+        run: pnpm exec prettier --check '**/*.{yml,yaml,json,jsonc}'
+      - name: biome
+        run: pnpm exec biome check .
+      - name: typecheck
+        run: pnpm exec tsc --noEmit
+      - name: vitest
+        run: pnpm exec vitest run
+      - name: bats
+        run: bats .devcontainer/sandbox/

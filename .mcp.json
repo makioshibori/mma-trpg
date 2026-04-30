@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "ralph": {
+      "type": "stdio",
+      "command": "pnpm",
+      "args": ["exec", "ralph", "mcp", "serve"]
+    }
+  }
+}

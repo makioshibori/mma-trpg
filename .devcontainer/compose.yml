@@ -1,0 +1,38 @@
+services:
+  workspace:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    env_file:
+      - path: ../.env.local
+        required: false
+    volumes:
+      - ../:/workspace
+      - type: volume
+        source: persist_claude
+        target: /home/vscode/.claude
+      - type: volume
+        source: persist_codex
+        target: /home/vscode/.codex
+      - type: volume
+        source: persist_fish
+        target: /home/vscode/.local/share/fish
+      - type: volume
+        source: persist_ralph
+        target: /home/vscode/.ralph
+    dns:
+      # Cloudflare for Families DNS
+      - 1.1.1.2
+      - 1.0.0.2
+    security_opt:
+      - seccomp=unconfined
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command: sleep infinity
+
+volumes:
+  persist_codex:
+  persist_claude:
+  persist_fish:
+  persist_ralph:

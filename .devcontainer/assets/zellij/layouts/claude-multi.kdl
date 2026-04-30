@@ -1,0 +1,16 @@
+// Claude Code multi-session layout
+// Alt+1: sessions tab (2 claude panes + shell)
+// Alt+2: monitor tab (ralph web/tui)
+
+layout {
+    tab name="sessions" focus=true {
+        pane split_direction="vertical" {
+            pane name="claude-1" command="fish"
+            pane name="claude-2" command="fish"
+        }
+        pane size=8 name="shell" command="fish"
+    }
+    tab name="monitor" {
+        pane name="ralph" command="fish"
+    }
+}

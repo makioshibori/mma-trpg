@@ -1,0 +1,103 @@
+no_tty: true
+min_version: '2.0.0'
+
+pre-commit:
+  jobs:
+    - exclude:
+        - 'node_modules/**'
+        - '.pnpm-store/**'
+      group:
+        parallel: true
+        jobs:
+          - name: shfmt
+            run: shfmt -w {staged_files}
+            glob: '*.{sh,bash}'
+            stage_fixed: true
+          - name: shellcheck
+            run: shellcheck {staged_files}
+            glob: '*.{sh,bash}'
+          - name: markdownlint
+            run: pnpm exec markdownlint-cli2 --fix {staged_files}
+            glob: '*.md'
+            exclude:
+              - '.claude/plans/**'
+            stage_fixed: true
+          - name: taplo
+            run: pnpm exec taplo fmt {staged_files}
+            glob: '*.toml'
+            stage_fixed: true
+          - name: biome-format
+            run: pnpm exec biome format --write {staged_files}
+            glob: '*.{ts,tsx,js,jsx}'
+            stage_fixed: true
+          - name: tsc
+            run: pnpm exec tsc --noEmit
+            glob: '*.ts'
+          - name: vitest
+            run: pnpm exec vitest run
+            glob: '*.ts'
+    # Prettier は最後に走り、最終的なフォーマットの権威となる
+    - name: prettier
+      run: pnpm exec prettier --write {staged_files}
+      glob: '*.{yml,yaml,json,jsonc,md}'
+      exclude:
+        - 'node_modules/**'
+        - '.pnpm-store/**'
+      stage_fixed: true
+
+post-tool-fix:
+  jobs:
+    - exclude:
+        - 'node_modules/**'
+        - '.pnpm-store/**'
+      group:
+        parallel: true
+        jobs:
+          - name: shfmt
+            run: shfmt -w {files}
+            glob: '*.{sh,bash}'
+          - name: markdownlint
+            run: pnpm exec markdownlint-cli2 --fix {files}
+            glob: '*.md'
+            exclude:
+              - '.claude/plans/**'
+          - name: taplo
+            run: pnpm exec taplo fmt {files}
+            glob: '*.toml'
+          - name: biome-format
+            run: pnpm exec biome format --write {files}
+            glob: '*.{ts,tsx,js,jsx}'
+    # Prettier は最後に走り、最終的なフォーマットの権威となる
+    - name: prettier
+      run: pnpm exec prettier --write {files}
+      glob: '*.{yml,yaml,json,jsonc,md}'
+      exclude:
+        - 'node_modules/**'
+        - '.pnpm-store/**'
+
+post-tool-check:
+  parallel: true
+  jobs:
+    - exclude:
+        - 'node_modules/**'
+        - '.pnpm-store/**'
+      group:
+        parallel: true
+        jobs:
+          - name: shellcheck
+            run: shellcheck -x -P SCRIPTDIR {files}
+            glob: '*.{sh,bash}'
+          - name: markdownlint
+            run: pnpm exec markdownlint-cli2 {files}
+            glob: '*.md'
+            exclude:
+              - '.claude/plans/**'
+          - name: taplo-check
+            run: pnpm exec taplo fmt --check {files}
+            glob: '*.toml'
+          - name: prettier-check
+            run: pnpm exec prettier --check {files}
+            glob: '*.{yml,yaml,json,jsonc}'
+          - name: biome-check
+            run: pnpm exec biome check {files}
+            glob: '*.{ts,tsx,js,jsx}'

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+  "name": "${localWorkspaceFolderBasename}",
+  "dockerComposeFile": "./compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "overrideCommand": false,
+  "runServices": ["workspace"],
+  "shutdownAction": "stopCompose",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "moby": false
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24",
+      "nodeGypDependencies": false,
+      "pnpmVersion": "latest"
+    }
+  },
+  "containerEnv": {
+    "TZ": "Asia/Tokyo",
+    "CLAUDE_CODE_TASK_LIST_ID": "workspace"
+  },
+  "remoteEnv": {
+    "EDITOR": "vim",
+    "PNPM_HOME": "/home/vscode/.local/share/pnpm",
+    "PATH": "/home/vscode/.claude-sandbox/bin:/home/vscode/.local/bin:/home/vscode/.local/share/pnpm:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // Docker
+        "ms-azuretools.vscode-docker",
+        // GitHub
+        "github.vscode-pull-request-github",
+        // Editor
+        "DavidAnson.vscode-markdownlint",
+        "tamasfe.even-better-toml",
+        "mechatroner.rainbow-csv",
+        "janisdd.vscode-edit-csv",
+        // Coding Agent
+        "anthropic.claude-code",
+        "openai.chatgpt",
+        // Shellscript
+        "timonwong.shellcheck",
+        "mkhl.shfmt",
+        "jetmartin.bats",
+        // Terminal
+        "bmalehorn.vscode-fish",
+        // TypeScript / Json etc.
+        "biomejs.biome",
+        "esbenp.prettier-vscode",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "redhat.telemetry.enabled": false,
+        "yaml.format.enable": false,
+        "terminal.integrated.defaultProfile.linux": "fish",
+        "editor.formatOnSave": true,
+        "editor.formatOnPaste": true,
+        "dev.containers.copyGitConfig": false,
+        "dev.containers.gitCredentialHelperConfigLocation": "none",
+        "dev.containers.dockerCredentialHelper": false,
+        "files.associations": {
+          "**/.claude/settings.json": "jsonc",
+          "**/.claude/settings.local.json": "jsonc"
+        },
+        "[markdown]": {
+          "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+        },
+        "[jsonc]": {
+          "editor.quickSuggestions": {
+            "strings": true
+          },
+          "editor.suggest.insertMode": "replace",
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[json]": {
+          "editor.quickSuggestions": {
+            "strings": true
+          },
+          "editor.suggest.insertMode": "replace",
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[yaml]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+        "[toml]": {
+          "editor.defaultFormatter": "tamasfe.even-better-toml"
+        },
+        "[bash]": {
+          "editor.defaultFormatter": "mkhl.shfmt"
+        },
+        "[fish]": {
+          "editor.defaultFormatter": "bmalehorn.vscode-fish"
+        },
+        "[typescript]": {
+          "editor.defaultFormatter": "biomejs.biome"
+        }
+      }
+    }
+  },
+  "remoteUser": "vscode",
+  "postCreateCommand": ".devcontainer/post-create.sh",
+  "postStartCommand": "sudo /workspace/.devcontainer/init-firewall.sh",
+  "waitFor": "postStartCommand"
+}

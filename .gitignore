@@ -1,0 +1,45 @@
+# dotenv environment variable files
+.env
+.env.*
+!.env.example
+
+.cache
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Editor swap files
+*.swp
+*.swo
+*~
+
+# Build outputs
+dist/
+build/
+out/
+
+# Test coverage
+coverage/
+
+# Logs
+*.log
+
+# Claude Code
+.claude/settings.local.json
+.claude/worktrees
+.claude/plans
+
+# Ralph Orchestrator
+.ralph/
+
+# Shared todo (not tracked — agents and humans edit directly)
+/todo.md
+
+# TypeScript
+node_modules
+.pnpm-store
+*.tsbuildinfo
+
+# Lefthook
+lefthook-local.yml

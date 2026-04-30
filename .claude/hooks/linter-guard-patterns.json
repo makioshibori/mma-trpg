@@ -1,0 +1,13 @@
+{
+  "linter_guard": {
+    "files": [
+      ".markdownlint-cli2.jsonc",
+      ".prettierignore",
+      ".prettierrc.json",
+      ".shellcheckrc",
+      "lefthook.yml",
+      "taplo.toml",
+      "biome.json"
+    ]
+  }
+}

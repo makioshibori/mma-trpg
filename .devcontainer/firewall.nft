@@ -1,0 +1,53 @@
+#!/usr/sbin/nft -f
+#
+# devcontainer ファイアウォール nftables ルールセット
+# HOST_NETWORK は init-firewall.sh から -D オプションで渡される
+
+table inet devcontainer_firewall {}
+delete table inet devcontainer_firewall
+
+table inet devcontainer_firewall {
+
+    chain input {
+        type filter hook input priority 0; policy drop;
+
+        # 確立済み接続（最優先）
+        ct state established,related accept
+
+        # ループバック
+        iif "lo" accept
+
+        # ホストネットワーク
+        ip saddr $HOST_NETWORK accept
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+    }
+
+    chain output {
+        type filter hook output priority 0; policy drop;
+
+        # 確立済み接続（最優先）
+        ct state established,related accept
+
+        # ループバック
+        oif "lo" accept
+
+        # ホストネットワーク
+        ip daddr $HOST_NETWORK accept
+
+        # DNS: Cloudflare for Families のみ許可
+        ip daddr { 1.1.1.2, 1.0.0.2 } udp dport 53 accept
+        ip daddr { 1.1.1.2, 1.0.0.2 } tcp dport 53 accept
+        # DNS: それ以外は即座に拒否（inet テーブルのため IPv4/IPv6 両方に適用）
+        udp dport 53 reject
+        tcp dport 53 reject
+
+        # 標準ポートのみ許可
+        tcp dport { 80, 443, 22 } accept
+
+        # 明示的 REJECT（タイムアウトではなく即座にエラー返却）
+        reject with icmpx admin-prohibited
+    }
+}

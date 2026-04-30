@@ -1,0 +1,12 @@
+{
+  "config": {
+    // line-length
+    "MD013": false,
+    // fenced-code-language: コードブロックの言語指定を強制しない
+    // Claude Codeがplain textのコードブロックに指定をつけない傾向にあるため停止
+    "MD040": false,
+    // table-column-style: Prettierが担当するため無効化
+    "MD060": false,
+  },
+  "ignores": ["**/LICENSE.md"],
+}

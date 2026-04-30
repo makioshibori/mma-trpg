@@ -1,0 +1,17 @@
+# Biome が担当 (TS/JS)
+*.ts
+*.tsx
+*.js
+*.jsx
+
+# shfmt が担当
+*.sh
+*.bash
+
+# 生成ファイル
+pnpm-lock.yaml
+node_modules/
+.pnpm-store/
+
+# Coding Agents
+.claude/plans

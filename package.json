@@ -22,14 +22,14 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.8",
-    "@ralph-orchestrator/ralph-cli": "2.8.0",
+    "@biomejs/biome": "^2.5.3",
+    "@ralph-orchestrator/ralph-cli": "2.10.1",
     "@taplo/cli": "^0.7.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.1.1",
     "@vitest/coverage-v8": "^4.1.0",
     "lefthook": "^2.1.4",
-    "markdownlint-cli2": "^0.21.0",
-    "prettier": "^3.8.1",
+    "markdownlint-cli2": "^0.23.0",
+    "prettier": "^3.9.4",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.0"
